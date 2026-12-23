@@ -39,7 +39,6 @@ const SLIDES = [
 export function OnboardingScreen({ onFinish }: OnboardingScreenProps) {
   const [index, setIndex] = useState(0)
   const slide = SLIDES[index]
-  const Icon = slide.icon
   const isLast = index === SLIDES.length - 1
 
   const handleNext = () => {
@@ -75,11 +74,6 @@ export function OnboardingScreen({ onFinish }: OnboardingScreenProps) {
               alt={slide.title}
               className="h-full w-full object-cover transition-all duration-300"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-secondary/70 via-transparent to-transparent" />
-            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-card/90 px-3 py-1 text-[11px] font-semibold text-foreground backdrop-blur-xs">
-              <Icon className="h-3.5 w-3.5 text-primary" />
-              {slide.badge}
-            </span>
           </div>
 
           <div className="space-y-2 text-center">

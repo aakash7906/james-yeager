@@ -95,14 +95,20 @@ export function ServiceDetailPage() {
             <h2 className="font-serif text-xl font-bold text-foreground">
               How We Approach Your Project
             </h2>
-            {service.description.map((paragraph, idx) => (
-              <p
-                key={idx}
-                className="text-sm leading-relaxed text-muted-foreground"
-              >
-                {paragraph}
-              </p>
-            ))}
+            <p className="text-sm font-medium text-foreground">
+              {service.summary}
+            </p>
+            <ul className="space-y-2 pt-1">
+              {service.highlights.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground sm:text-sm"
+                >
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </Card>
 
           {/* Interactive Scope Selector */}
