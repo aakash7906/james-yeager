@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-inverted: var(--inverted);
+  --color-inverted-foreground: var(--inverted-foreground);
+  --color-outline: var(--outline);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-red-soft: var(--accent);
+  --color-brand-red: var(--primary);
+  --color-brand-gold-soft: var(--accent);
+  --color-brand-blue-soft: var(--muted);
+  --color-brand-blue: var(--secondary);
+  --color-brand-navy-soft: var(--muted);
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, Cambria, 'Times New Roman', Times, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Brand & Surface Palette — Warm Alabaster, Charcoal Navy & Amber Gold */
+  --background: #FAF8F5;
+  --foreground: #1A1917;
+
+  --card: #FFFFFF;
+  --card-foreground: #1A1917;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1917;
+
+  --primary: #C87D32;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #14213D;
+  --secondary-foreground: #FFFFFF;
+
+  --muted: #F2EDE6;
+  --muted-foreground: #6B655E;
+
+  --accent: #FBF0E4;
+  --accent-foreground: #9E5E1D;
+
+  --destructive: #C93B3B;
+  --destructive-foreground: #FFFFFF;
+
+  --success: #2D7A4F;
+  --success-foreground: #FFFFFF;
+
+  --warning: #D9822B;
+  --warning-foreground: #FFFFFF;
+
+  --inverted: #14213D;
+  --inverted-foreground: #FAF8F5;
+
+  --outline: #D6CFC4;
+  --border: #E8E2D9;
+  --input: #E2DCD2;
+  --ring: #C87D32;
+
+  /* Desktop Device Frame & Floating Dock Tokens */
+  --frame-backdrop-start: #F4EFE8;
+  --frame-backdrop-mid: #FAF8F5;
+  --frame-backdrop-end: #EDE5D9;
+  --frame-shell: #14213D;
+  --frame-border: #2A3856;
+  --frame-shadow: rgba(20, 33, 61, 0.25);
+  --frame-shadow-soft: rgba(20, 33, 61, 0.12);
+  --frame-speaker: #3B4968;
+
+  --dock-bg: #FFFFFF;
+  --dock-shadow: rgba(20, 33, 61, 0.12);
+  --dock-active-circle: #C87D32;
+  --dock-active-icon: #FFFFFF;
+  --dock-circle-shadow: rgba(200, 125, 50, 0.35);
+  --dock-active-label: #C87D32;
+  --dock-foreground: #6B655E;
+  --dock-foreground-hover: #1A1917;
+}
+
+.dark {
+  --background: #121316;
+  --foreground: #F5F2EC;
+
+  --card: #1B1D22;
+  --card-foreground: #F5F2EC;
+
+  --popover: #1B1D22;
+  --popover-foreground: #F5F2EC;
+
+  --primary: #D98E42;
+  --primary-foreground: #121316;
+
+  --secondary: #E6DFD5;
+  --secondary-foreground: #14213D;
+
+  --muted: #25272E;
+  --muted-foreground: #A6A096;
+
+  --accent: #2E2419;
+  --accent-foreground: #F0B475;
+
+  --destructive: #E05252;
+  --destructive-foreground: #FFFFFF;
+
+  --success: #3B9B65;
+  --success-foreground: #FFFFFF;
+
+  --warning: #E69A45;
+  --warning-foreground: #121316;
+
+  --inverted: #FAF8F5;
+  --inverted-foreground: #14213D;
+
+  --outline: #383B44;
+  --border: #2A2C34;
+  --input: #32353E;
+  --ring: #D98E42;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-heading {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Hide scrollbars cleanly while keeping scroll functional */
+html,
+body,
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
